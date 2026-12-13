@@ -17,5 +17,6 @@
   copies or substantial portions of the Software.
   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
 
-注意：DSH Root Bridge 模块本体与整合包的著作权归原作者（Dainric / 酷安 笔画丶）所有，
-本仓库仅提供安装指导与辅助脚本，不包含、不重新分发模块本体。
+注意：本仓库 packages/ 目录随附整合包及其中的模块、插件 zip，其著作权归原作者
+（Dainric / 酷安 笔画丶）所有，随仓库提供仅供学习交流、请勿用于商业用途；
+原作者如要求可随时移除。文档与脚本的许可见上。

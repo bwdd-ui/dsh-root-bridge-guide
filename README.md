@@ -45,7 +45,27 @@ DSH     dsh-go（dsh 0.3.0-rc.1 / web profile）
 
 1. **确认已 root 且 root 管理器能正常工作**：打开你的 root 管理器（SukiSU/KernelSU/Magisk/APatch），能看到模块列表、能装模块。
 2. **确认 DSH Go 已被授予 root**：在 root 管理器的「超级用户」里，`io.github.ccch1mneyyy.dsh_app` 应为 ROOT/已授权状态。
-3. **拿到整合包**：`dsh-root-bridge-ksu-share.zip`（内含模块 zip、插件 zip、安装说明.md、AGENTS 策略）。放到 `/sdcard/Download/` 或 `/sdcard/Download/DSH-Go/`。
+3. **拿到整合包**：`dsh-root-bridge-ksu-share.zip`（约 25 KB），放到 `/sdcard/Download/` 或 `/sdcard/Download/DSH-Go/`。它内含 **两个关键 zip + 两份说明**：
+
+   ```
+   dsh-root-bridge-ksu/
+   ├── dsh-root-bridge-1.3.0-ksu.zip          (6 KB)  ← 模块本体，刷进 root 管理器
+   ├── dsh-root-bridge-plugin-1.1.0-ksu.zip   (15 KB) ← DSH Go 插件包（见下）
+   ├── 安装说明.md
+   └── AGENTS-root-bridge-policy.md
+   ```
+
+   **插件包 `dsh-root-bridge-plugin-1.1.0-ksu.zip` 内部结构**（安装步骤第 4 阶段会把它们放到位）：
+
+   ```
+   local-root-bridge/            # 插件本体：package.json + cordis.patch.yml + lib/index.js
+                                 #   → 提供 root_run 工具、状态胶囊、"root 桥" 面板
+   rootctl/root-run.sh           # 客户端脚本 → ~/rootctl/root-run.sh
+   skills/root-bridge/SKILL.md   # AI 技能 → ~/.dsh/skills/root-bridge/
+   AGENTS-root-bridge-policy.md  # 追加到 ~/.dsh/AGENTS.md 的默认策略片段
+   ```
+
+   > **本仓库已随附安装包**：直接去 [`packages/`](packages/) 下载——`dsh-root-bridge-ksu-share.zip`（整合包）、`dsh-root-bridge-1.3.0-ksu.zip`（模块）、`dsh-root-bridge-plugin-1.1.0-ksu.zip`（插件）。模块与插件版权归原作者 Dainric / 酷安 笔画丶。
 4. **备份**（可选但推荐）：至少记住你现在的 root 方案版本；本操作不动分区，风险低，但"装模块"本身属于系统级变更。
 5. **给 DSH Go 开"完全权限"**：对话权限切到完全权限，AI 才能写文件、跑 `dsh plugin`。
 6. **一条可用的 shell/命令通道**：给 AI 排查用。首选 DSH Go 的 `android_shell`（需在设置里开 Shizuku 或自连 ADB）；本实测环境已固定 `adb connect 127.0.0.1:15555`。
