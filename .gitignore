@@ -1,0 +1,5 @@
+_mod/
+*.log
+.DS_Store
+*.tmp
+node_modules/
